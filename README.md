@@ -8,7 +8,7 @@ A static, dependency-free site (HTML + CSS + vanilla JS) served by GitHub Pages.
 
 | File | What it holds |
 |---|---|
-| `index.html` | All page content: landing, memories, who I am, credits, journey, pick a side, contact |
+| `index.html` | All page content: landing, memories, who I am, journey, pick a side, contact |
 | `styles.css` | Design tokens (black / off-white / electric blue), layout, responsive + reduced-motion rules |
 | `script.js` | Scroll-driven scenes, starfield, dot sphere, counters, section label |
 | `assets/` | AL logo, favicon, social preview image, self-hosted fonts (Anton, Instrument Serif, IBM Plex Mono, DM Sans; SIL Open Font License) |
