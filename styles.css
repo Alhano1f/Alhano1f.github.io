@@ -223,6 +223,9 @@ html:not(.js) .mem-fallback{display:block;position:relative;padding:40px 26px;co
 .t-date{color:#5d5c58}
 .timeline h3{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,2.7vw,38px);line-height:1;text-transform:uppercase;margin:8px 0 6px}
 .t-org{color:var(--blue-d);margin-bottom:8px}
+.timeline h3 a{text-decoration:none;transition:color .2s}
+.timeline h3 a::after{content:"\2197";font-family:var(--f-mono);font-size:.55em;color:var(--blue-d);margin-left:.35em;vertical-align:.35em}
+.timeline h3 a:hover{color:var(--blue-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .timeline p:not(.t-org){max-width:640px;font-size:16px;color:#2c3139}
 .certs{position:relative;margin:30px 0 0 clamp(0px,10vw,160px);max-width:920px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
