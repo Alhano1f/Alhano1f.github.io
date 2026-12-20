@@ -65,6 +65,7 @@
     ['RESEARCH', 'IEEE · electricity consumption', 'line'],
     ['DASHBOARDS', 'Power BI · ETEC & GamePulse', 'dash'],
     ['CASE COACHING', 'Mustashar MiniMBA', 'tree'],
+    ['AI AGENTS', 'Tutorly · Samsung Innovation Campus', 'flow'],
   ];
   const thumbs = {
     bars: '<svg viewBox="0 0 100 50" preserveAspectRatio="none"><g fill="#1E90FF">' + [14, 22, 18, 30, 26, 38, 44].map((h, i) => `<rect x="${6 + i * 13}" y="${48 - h}" width="8" height="${h}" opacity="${.4 + i * .09}"/>`).join('') + '</g></svg>',
@@ -78,11 +79,11 @@
     tree: '<svg viewBox="0 0 100 50"><g fill="none" stroke="#BFC7D1" stroke-width=".7"><path d="M50 8v8M50 16H22v8M50 16h28v8M22 32v0M22 24H12v10M22 24h10v10M78 24H68v10M78 24h10v10"/></g><g fill="#1E90FF"><rect x="44" y="3" width="12" height="6"/>' + [12, 32, 68, 88].map(x => `<rect x="${x - 4}" y="34" width="8" height="6"/>`).join('') + '</g></svg>',
   };
   const space = $('#space');
-  const POS = [[-.26, -.05], [.2, -.2], [-.05, .22], [.28, .16], [-.3, .26], [.06, -.26], [-.2, -.24], [.3, -.02], [-.02, .02]];
+  const POS = [[-.26, -.05], [.2, -.2], [-.05, .22], [.28, .16], [-.3, .26], [.06, -.26], [-.2, -.24], [.3, -.02], [-.02, .02], [.24, -.16]];
   const cards = MEMS.map((m, i) => {
     const d = document.createElement('div');
     d.className = 'mem';
-    d.innerHTML = `<div class="mh"><span>0${i + 1}-${MEMS.length}</span><span>MEMORY</span></div><div class="thumb">${thumbs[m[2]]}</div><div class="mt">${m[0]}</div><div class="ms">${m[1]}</div>`;
+    d.innerHTML = `<div class="mh"><span>${pad(i + 1, 2)}-${pad(MEMS.length, 2)}</span><span>MEMORY</span></div><div class="thumb">${thumbs[m[2]]}</div><div class="mt">${m[0]}</div><div class="ms">${m[1]}</div>`;
     space.appendChild(d);
     return d;
   });
