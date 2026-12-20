@@ -194,24 +194,12 @@
       sctx.fillRect(px, py, 1 + depth * 1.8, 1 + depth * 1.8);
     }
   }
-  // side panels
-  $$('.side-card').forEach(btn => btn.addEventListener('click', () => {
-    const side = btn.dataset.side, open = btn.getAttribute('aria-expanded') === 'true';
-    $$('.side-card').forEach(b => b.setAttribute('aria-expanded', 'false'));
-    $$('.side-drawer').forEach(d => d.hidden = true);
-    sphereSide = null;
-    if (!open) {
-      btn.setAttribute('aria-expanded', 'true');
-      const d = $('#' + btn.getAttribute('aria-controls'));
-      d.hidden = false; sphereSide = side;
-      d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-    }
-    if (reduce) drawSphere();
-  }));
-  $$('[data-close]').forEach(b => b.addEventListener('click', () => {
-    const d = b.closest('.side-drawer'); d.hidden = true; sphereSide = null;
-    const btn = $(`[aria-controls="${d.id}"]`); btn.setAttribute('aria-expanded', 'false'); btn.focus();
-  }));
+  // light up one half of the sphere while its card is hovered, focused or clicked
+  $$('.side-card').forEach(card => {
+    const light = side => () => { sphereSide = side; if (reduce) drawSphere(); };
+    ['mouseenter', 'focus', 'click'].forEach(ev => card.addEventListener(ev, light(card.dataset.side)));
+    ['mouseleave', 'blur'].forEach(ev => card.addEventListener(ev, light(null)));
+  });
 
   /* ---------- lines ---------- */
   const lns = $$('#lines .ln'), lineNum = $('#lineNum'), arrow = $('.arrow-line');
@@ -242,21 +230,6 @@
     track.style.transform = `translate3d(${-pos * 100}%,0,0)`;
   }
 
-  /* ---------- credits ---------- */
-  const crList = $('#creditsList'), crItems = $$('li', crList), crNum = $('#crNum');
-  let lastCr = -1;
-  function renderCredits(p) {
-    const rowH = crItems[0].offsetHeight;
-    const pos = p * (crItems.length - 1);
-    crList.style.transform = `translateY(${-pos * rowH - rowH / 2}px)`;
-    const k = Math.round(pos);
-    if (k !== lastCr) {
-      lastCr = k;
-      crItems.forEach((li, i) => li.classList.toggle('on', i === k));
-      crNum.textContent = pad(k + 1, 2);
-    }
-  }
-
   /* ---------- counters + reveal ---------- */
   function countUp(el) {
     if (el.dataset.text) { scramble(el, el.dataset.text, 900); return; }
@@ -282,7 +255,7 @@
   $$('.num, .reveal').forEach(el => io.observe(el));
 
   /* ---------- main loop ---------- */
-  const memSec = $('#memories'), lineSec = $('#lines'), whoSec = $('#who'), crSec = $('#credits'), sideSec = $('#side');
+  const memSec = $('#memories'), lineSec = $('#lines'), whoSec = $('#who'), sideSec = $('#side');
   let starsVisible = false, sphereVisible = false;
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.target === sideSec) sphereVisible = e.isIntersecting; if (e.target === memSec) starsVisible = e.isIntersecting; }));
   io2.observe(sideSec); io2.observe(memSec);
@@ -304,7 +277,6 @@
     renderMemories(progressOf(memSec));
     renderLines(progressOf(lineSec));
     renderWho(progressOf(whoSec));
-    renderCredits(progressOf(crSec));
   }
 
   function frame() {
