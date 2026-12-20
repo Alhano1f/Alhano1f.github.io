@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -60,6 +60,9 @@
     </a>
   </div>
   <div class="bar-cell bar-sec"><span class="mono xs" id="secLabel" aria-live="polite">A/00 · LANDING</span></div>
+  <nav class="bar-cell bar-nav mono xs" aria-label="Sections">
+    <a href="#journey">JOURNEY</a><a href="#sideAnalytical">PROJECTS</a><a href="#contact">CONTACT</a>
+  </nav>
   <div class="bar-cell bar-right">
     <span class="mono xs">SCROLL <span id="scrollPct">000</span>%</span>
     <span class="mono xs hide-sm">RIYADH, SA</span>
@@ -74,6 +77,7 @@
   <div class="landing-top">
     <div class="landing-spec">
       <h1 class="serif hello">Hey, I'm Alhanouf</h1>
+      <p class="serif role">Strategy &amp; digital advisory, backed by data. <span>Open to consulting roles in Riyadh.</span></p>
       <dl class="spec">
         <div><dt>MODEL</dt><dd>AL-001</dd></div>
         <div><dt>BUILD</dt><dd>DATA → STRATEGY</dd></div>
@@ -94,7 +98,7 @@
 
     <div class="landing-right">
       <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="mono xs right">A/05 · A MIND BEYOND ONE DISCIPLINE.<br>STRATEGY, DATA &amp; BUSINESS ANALYSIS</p>
+      <p class="mono xs right">A MIND BEYOND ONE DISCIPLINE.<br>STRATEGY, DATA &amp; BUSINESS ANALYSIS</p>
     </div>
   </div>
 
@@ -105,7 +109,7 @@
 </section>
 
 <!-- A/01 MEMORIES -->
-<section class="scrolly memories" id="memories" data-label="A/01 · INSIDE" data-h="6">
+<section class="scrolly memories" id="memories" data-label="A/01 · INSIDE" data-h="3.5">
   <div class="stage frame dark">
     <canvas class="stars" id="stars" aria-hidden="true"></canvas>
     <div class="dotgrid" aria-hidden="true"></div>
@@ -201,36 +205,11 @@
   </div>
 </section>
 
-<!-- A/04 CREDITS -->
-<section class="scrolly credits" id="credits" data-label="A/04 · CREDITS" data-h="4">
-  <div class="stage frame dark">
-    <div class="grid-lines dim" aria-hidden="true"></div>
-    <div class="credits-head">
-      <h2 class="display md">WHAT THE MIND CAN DO · CREDITS</h2>
-      <p class="serif it">every skill, and where it has been used</p>
-    </div>
-    <div class="credits-window">
-      <ol class="credits-list" id="creditsList">
-        <li><span class="mono xs muted">00-1</span><span class="cr-t">MARKET SIZING</span><span class="serif it cr-w">TAM · Riyadh Art</span></li>
-        <li><span class="mono xs muted">00-2</span><span class="cr-t">BENCHMARKING</span><span class="serif it cr-w">TAM · Big Time Film Fund</span></li>
-        <li><span class="mono xs muted">00-3</span><span class="cr-t">OPERATING MODELS</span><span class="serif it cr-w">TAM · Saudi Film Talent</span></li>
-        <li><span class="mono xs muted">00-4</span><span class="cr-t">WORKFORCE ANALYSIS</span><span class="serif it cr-w">Riyadh Season · Expo 2020 · Expo 2025</span></li>
-        <li><span class="mono xs muted">00-5</span><span class="cr-t">ERP IMPLEMENTATION</span><span class="serif it cr-w">Rightechs · Odoo</span></li>
-        <li><span class="mono xs muted">00-6</span><span class="cr-t">MACHINE LEARNING</span><span class="serif it cr-w">ETEC · IEEE research</span></li>
-        <li><span class="mono xs muted">00-7</span><span class="cr-t">DATA VISUALISATION</span><span class="serif it cr-w">Power BI · GamePulse Insights</span></li>
-        <li><span class="mono xs muted">00-8</span><span class="cr-t">CASE COACHING</span><span class="serif it cr-w">Mustashar MiniMBA</span></li>
-        <li><span class="mono xs muted">00-9</span><span class="cr-t">AI AGENTS</span><span class="serif it cr-w">Tutorly · Samsung Innovation Campus</span></li>
-      </ol>
-    </div>
-    <div class="stage-foot mono xs"><span>ROLLING · <span id="crNum">01</span> / 09</span><span>“A MIND BEYOND ONE DISCIPLINE.”</span></div>
-  </div>
-</section>
-
-<!-- A/05 JOURNEY -->
-<section class="frame journey light" id="journey" data-label="A/05 · JOURNEY">
+<!-- A/04 JOURNEY -->
+<section class="frame journey light" id="journey" data-label="A/04 · JOURNEY">
   <div class="grid-lines" aria-hidden="true"></div>
   <div class="journey-head">
-    <div class="mono xs muted">A/05 · JOURNEY</div>
+    <div class="mono xs muted">A/04 · JOURNEY</div>
     <h2 class="display lg ink">THE ROUTE ISN'T LINEAR.</h2>
     <p class="serif it big ink">That's the point.</p>
   </div>
@@ -259,24 +238,24 @@
   </div>
 </section>
 
-<!-- A/06 PICK A SIDE -->
-<section class="frame dark side" id="side" data-label="A/06 · PICK A SIDE">
+<!-- A/05 PICK A SIDE -->
+<section class="frame dark side" id="side" data-label="A/05 · PICK A SIDE">
   <canvas class="sphere" id="sphere" aria-hidden="true"></canvas>
   <div class="side-head">
     <p class="serif it">Dive deeper into Alhanouf's mind</p>
     <h2 class="display lg">PICK A SIDE</h2>
   </div>
   <div class="side-panels">
-    <button class="side-card analytical" aria-expanded="false" aria-controls="sideAnalytical" data-side="analytical">
-      <i></i><span class="mono xs">ANALYTICAL</span><span class="mono xs enter">ENTER ⟶</span>
-    </button>
-    <button class="side-card strategic" aria-expanded="false" aria-controls="sideStrategic" data-side="strategic">
-      <i></i><span class="mono xs">STRATEGIC</span><span class="mono xs enter">ENTER ⟶</span>
-    </button>
+    <a class="side-card analytical" href="#sideAnalytical" data-side="analytical">
+      <i></i><span class="mono xs">ANALYTICAL</span><span class="mono xs enter">SEE THE WORK ↓</span>
+    </a>
+    <a class="side-card strategic" href="#sideStrategic" data-side="strategic">
+      <i></i><span class="mono xs">STRATEGIC</span><span class="mono xs enter">SEE THE WORK ↓</span>
+    </a>
   </div>
 
-  <div class="side-drawer" id="sideAnalytical" data-side="analytical" hidden>
-    <div class="drawer-head"><span class="mono xs blue">LEFT HEMISPHERE · ANALYTICAL</span><button class="mono xs close" data-close>CLOSE ✕</button></div>
+  <div class="side-drawer" id="sideAnalytical" data-side="analytical">
+    <div class="drawer-head"><span class="mono xs blue">LEFT HEMISPHERE · ANALYTICAL</span></div>
     <h3 class="display md">The work speaks.</h3>
     <ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>Excel</li><li>R</li><li>Machine learning</li><li>Statistical testing</li><li>EDA &amp; preprocessing</li><li>AI agents</li><li>Prompt engineering</li></ul>
     <ul class="proj">
@@ -289,8 +268,8 @@
     </ul>
   </div>
 
-  <div class="side-drawer" id="sideStrategic" data-side="strategic" hidden>
-    <div class="drawer-head"><span class="mono xs">RIGHT HEMISPHERE · STRATEGIC</span><button class="mono xs close" data-close>CLOSE ✕</button></div>
+  <div class="side-drawer" id="sideStrategic" data-side="strategic">
+    <div class="drawer-head"><span class="mono xs">RIGHT HEMISPHERE · STRATEGIC</span></div>
     <h3 class="display md">The thinking explains.</h3>
     <ul class="tags"><li>Market sizing</li><li>Benchmarking</li><li>Strategic research</li><li>Business model analysis</li><li>Operating model development</li><li>Ecosystem analysis</li><li>Requirements gathering</li><li>Process mapping</li><li>Odoo ERP</li><li>PowerPoint</li></ul>
     <ul class="proj">
@@ -301,13 +280,13 @@
     </ul>
   </div>
 
-  <div class="frame-foot mono xs"><span>CLICK A SIDE TO ENTER</span><span>“A MIND BEYOND ONE DISCIPLINE.”</span></div>
+  <div class="frame-foot mono xs"><span>TWO SIDES · ONE MIND</span><span>“A MIND BEYOND ONE DISCIPLINE.”</span></div>
 </section>
 
-<!-- A/07 CONTACT -->
-<section class="frame contact light" id="contact" data-label="A/07 · SAY HI">
+<!-- A/06 CONTACT -->
+<section class="frame contact light" id="contact" data-label="A/06 · SAY HI">
   <div class="grid-lines" aria-hidden="true"></div>
-  <div class="mono xs muted">A/07 · SAY HI</div>
+  <div class="mono xs muted">A/06 · SAY HI</div>
   <h2 class="display xl ink">HAVE AN INTERESTING PROBLEM?<br><span class="serif it blue-d">Let's talk.</span></h2>
   <p class="ink lead">I'm always open to thoughtful conversations, meaningful opportunities, and ideas worth exploring — especially where strategy, digital transformation and data meet.</p>
   <div class="cta">
@@ -327,6 +306,6 @@
   <p class="mono xs muted">ANALYZE · QUESTION · CREATE</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
