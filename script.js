@@ -41,6 +41,17 @@
   function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 
+  /* ---------- desktop tip: phones and tablets, first visit only ---------- */
+  const tip = $('#tip');
+  const smallScreen = matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches;
+  let tipSeen = false;
+  try { tipSeen = localStorage.getItem('al-tip') === '1'; } catch (e) {}
+  if (tip.showModal && smallScreen && !tipSeen) {
+    $('#tipClose').addEventListener('click', () => tip.close());
+    tip.addEventListener('close', () => { try { localStorage.setItem('al-tip', '1'); } catch (e) {} });
+    setTimeout(() => tip.showModal(), boot.classList.contains('done') ? 300 : 1800);
+  }
+
   /* ---------- sections, bar, scroll % ---------- */
   const bar = $('#bar'), secLabel = $('#secLabel'), pct = $('#scrollPct');
   const sections = $$('[data-label]');
