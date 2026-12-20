@@ -284,6 +284,13 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .foot img{width:48px;height:48px}
 .foot p:last-child{margin-left:auto}
 
+/* desktop tip */
+.tip{margin:auto;width:min(400px,calc(100vw - 32px));border:1px solid #3a3f48;border-top:3px solid var(--blue);background:#0b0d11;color:var(--white);padding:18px 22px 22px}
+.tip::backdrop{background:rgba(0,0,0,.78)}
+.tip-head{display:flex;justify-content:space-between;gap:12px;color:#8B929C;border-bottom:1px solid #2a2e36;padding-bottom:12px;margin-bottom:18px}
+.tip p{font-size:20px;line-height:1.35;color:var(--gray);margin:14px 0 22px}
+.tip .btn{width:100%}
+
 /* responsive */
 @media (max-width:900px){
   .landing-top{grid-template-columns:1fr;justify-items:start}
